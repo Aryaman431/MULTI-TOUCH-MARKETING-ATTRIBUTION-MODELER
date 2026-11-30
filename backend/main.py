@@ -77,6 +77,18 @@ app = FastAPI(
     title="Multi-Touch Marketing Attribution Modeler API",
     version="1.0.0",
 )
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://multi-touch-marketing-attribution-modeler-j2kfv9zz6.vercel.app",
+        "http://localhost:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # CORS
 cors_origins = os.getenv("CORS_ORIGINS", "*").split(",")
