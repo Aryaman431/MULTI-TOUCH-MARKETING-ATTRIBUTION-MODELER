@@ -1,0 +1,24 @@
+﻿# Node / Next.js
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+*.log
+
+# Environment files (keep *.example)
+.env
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
