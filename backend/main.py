@@ -79,12 +79,18 @@ app = FastAPI(
 )
 from fastapi.middleware.cors import CORSMiddleware
 
+cors_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "https://multi-touch-marketing-attribution-modeler-gdh1o22r4.vercel.app,https://multi-touch-marketing-attribution-m.vercel.app,http://localhost:3000"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://multi-touch-marketing-attribution-m.vercel.app/",
-        "http://localhost:3000",
-    ],
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
